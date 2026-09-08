@@ -24,7 +24,7 @@ type Env struct {
 	Notifiers      []string      `envconfig:"NOTIFIERS" default:"log"`
 	TestManager    bool          `envconfig:"SYNTHETICS_ENABLED" default:"false"`
 
-	// Configration for Slack
+	// Configuration for Slack
 	SlackToken   string `envconfig:"SLACK_TOKEN"`
 	SlackChannel string `envconfig:"SLACK_CHANNEL"`
 
@@ -40,7 +40,7 @@ type Env struct {
 }
 
 // ParseEnv function sets to Env struct and verify it.
-// If varify failed, ParseEnv function returns the error immediately.
+// If verify failed, ParseEnv function returns the error immediately.
 func (e *Env) ParseEnv() error {
 	if err := envconfig.Process("", e); err != nil {
 		return err

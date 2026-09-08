@@ -38,7 +38,7 @@ func newPostParameters(expiration time.Time, ingress *source.Ingress, tls *sourc
 	}
 }
 
-// newAttachmentFields creates attachment filed slice that may included in PostParameter.
+// newAttachmentFields creates attachment field slice that may be included in PostParameter.
 func newAttachmentFields(cluster string, namespace string, name string, secret string, expiration time.Time, endpoints []*source.TLSEndpoint) []libSlack.AttachmentField {
 	hosts := make([]string, len(endpoints))
 	for i, e := range endpoints {

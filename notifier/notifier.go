@@ -7,23 +7,23 @@ import (
 )
 
 // AlertLevel expresses notification level when uses in Alert() function
-// notification level hierarky : (high) CRITICAL > WARNING (low)
+// notification level hierarchy : (high) CRITICAL > WARNING (low)
 type AlertLevel int
 
 const (
-	// AlertLevelWarning express that notification level is `WARNING`.
+	// AlertLevelWarning expresses that notification level is `WARNING`.
 	AlertLevelWarning AlertLevel = iota
-	// AlertLevelCritical express that notification level is `CRITICAL`.
+	// AlertLevelCritical expresses that notification level is `CRITICAL`.
 	AlertLevelCritical
 )
 
-// Option struct provides configration about notification.
+// Option struct provides configuration about notification.
 type Option struct {
 	AlertLevel AlertLevel
 }
 
 // Notifier interface expresses the notification services that able to send Alert.
-// If controller triggers Alert, Notifier send details about certificate's expirarion to own service.
+// If controller triggers Alert, Notifier send details about certificate's expiration to own service.
 type Notifier interface {
 	Alert(time.Time, *source.Ingress, *source.IngressTLS, Option) error
 }

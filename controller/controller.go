@@ -111,7 +111,7 @@ func (c *Controller) runOnce(currentTime time.Time) error {
 				}
 
 				// Controller assumes that IngressTLS has one certificate chain and all endpoints associated it.
-				// So, if detect certificate chain the first time, break loop and verify it.
+				// So, if we detect certificate chain the first time, break loop and verify it.
 				break
 			}
 
@@ -126,10 +126,10 @@ func (c *Controller) runOnce(currentTime time.Time) error {
 
 			opt := notifier.Option{}
 			if expiration.Before(currentTime) {
-				// If certificate has been expired.
+				// If certificate has expired.
 				opt.AlertLevel = notifier.AlertLevelCritical
 			} else if expiration.Before(thresholdTime) {
-				// If certificates has been reached the thresholdTime.
+				// If certificate has reached the thresholdTime.
 				opt.AlertLevel = notifier.AlertLevelWarning
 			} else {
 				// This expiration has not reached the threshold.

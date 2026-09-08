@@ -28,7 +28,7 @@ func runMain() int {
 	// Parse configurations from environment variables
 	var env config.Env
 	if err := env.ParseEnv(); err != nil {
-		fmt.Fprintf(os.Stderr, "[ERROR] Failed to parse environement variables: %s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "[ERROR] Failed to parse environment variables: %s\n", err.Error())
 		return 1
 	}
 

@@ -7,7 +7,7 @@ import (
 	"k8s.io/client-go/kubernetes"
 )
 
-// Source struct defines abstruct client for Kubernetes API.
+// Source struct defines abstract client for Kubernetes API.
 // Source uses ClientSet to call API endpoint of Kubernetes.
 type Source struct {
 	ClientSet kubernetes.Interface

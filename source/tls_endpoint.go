@@ -16,7 +16,7 @@ var (
 	DefaultPortNumber = "443"
 )
 
-// TLSEndpoint expressses https endpoint that using TLS.
+// TLSEndpoint expresses https endpoint that using TLS.
 type TLSEndpoint struct {
 	Hostname string
 	Port     string

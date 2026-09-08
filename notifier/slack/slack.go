@@ -58,7 +58,7 @@ func String() string {
 }
 
 // Alert defined by notifier.Notifier interface.
-// This implementation post message that includes infromation about ingress and TLS and those deadline.
+// This implementation post message that includes information about ingress and TLS and those deadline.
 func (s *Slack) Alert(expiration time.Time, ingress *source.Ingress, tls *source.IngressTLS, opt notifier.Option) error {
 	params := newPostParameters(expiration, ingress, tls, opt.AlertLevel)
 	return s.postWithRateLimiter(s.ChannelName, "", params)

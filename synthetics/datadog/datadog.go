@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// TestManager synchronize synthetics tests in Datadog with existing Kubernetes Ingress Endpoints
+// TestManager synchronizes synthetics tests in Datadog with existing Kubernetes Ingress Endpoints
 type TestManager struct {
 	Client              Client
 	Logger              *zap.Logger
@@ -88,7 +88,7 @@ func (se SyntheticEndpoints) Add(s SyntheticEndpoint) {
 	se[s.GetNormalizedName()] = s
 }
 
-// NewTestManager creates a new datadog.Client
+// NewTestManager creates a new TestManager
 func NewTestManager(apiKey string, appKey string) (*TestManager, error) {
 	if apiKey == "" {
 		return &TestManager{}, errors.New("datadog api key is required")
@@ -101,7 +101,7 @@ func NewTestManager(apiKey string, appKey string) (*TestManager, error) {
 	}, nil
 }
 
-// Contains return whether a slice contains a specific value
+// Contains returns whether a slice contains a specific value
 func Contains(slice []string, val string) bool {
 	for _, n := range slice {
 		if val == n {
@@ -137,7 +137,7 @@ func (tm *TestManager) getManagedSyntheticsTests() ([]datadog.SyntheticsTest, er
 	return managedTests, nil
 }
 
-// createManagedSyntheticsTest configures and create a new synthetics test in Datadog
+// createManagedSyntheticsTest configures and creates a new synthetics test in Datadog
 func (tm *TestManager) createManagedSyntheticsTest(name string, endpoint SyntheticEndpoint) (*datadog.SyntheticsTest, error) {
 	newOptions := &datadog.SyntheticsOptions{}
 	newOptions.SetAcceptSelfSigned(false)
